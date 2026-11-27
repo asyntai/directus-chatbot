@@ -6,12 +6,16 @@ on:
 jobs:
   publish:
     runs-on: ubuntu-latest
+    # npm trusted publishing signs in with this GitHub token, so no npm token is needed.
+    permissions:
+      contents: read
+      id-token: write
     steps:
       - uses: actions/checkout@v4
 
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 24
           registry-url: https://registry.npmjs.org
 
       - name: Build and publish the panel
