@@ -4,6 +4,8 @@ Ask your Asyntai assistant questions from inside the Directus Data Studio.
 Answers come from your own content: your website, your uploaded documents and
 your help centre articles.
 
+Works with Directus 10.10 and later, including Directus 11 and Directus 12.
+
 ## Two packages, and why
 
 Directus refuses to let an app extension call another server, and its
@@ -31,11 +33,14 @@ access, so there is nowhere on the server to store it.
 
 ## Test
 
-Directus 11 in Docker, with a stub standing in for the Asyntai API:
+Run a Directus server on port 8077 with both extensions installed, start the
+stub that stands in for the Asyntai API, then run the tests:
 
+    python tests/stub_api.py
     python tests/test_extension.py
-
-The stub lives in `../rocketchat/tests/stub_api.py` style; see the session notes.
+Set `DIRECTUS_URL` and `STUB_URL` when Directus or the stub run at other
+addresses. Directus refuses requests to local addresses by default, so a test
+server that reaches a stub on 127.0.0.1 needs `IMPORT_IP_DENY_LIST=""`.
 To exercise a local stub you must widen the sandbox scope in the *installed copy*
 of `asyntai-api/package.json`. Never widen it in the shipped package.
 

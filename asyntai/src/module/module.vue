@@ -18,6 +18,7 @@ const messages = ref([]);
 const busy = ref(false);
 const errorText = ref('');
 const thread = ref(null);
+const askInput = ref(null);
 
 const sessionId = ref('directus_' + Math.random().toString(36).slice(2, 12));
 const ready = computed(() => apiKey.value.trim() !== '');
@@ -81,6 +82,8 @@ async function ask() {
     } finally {
         busy.value = false;
         scrollDown();
+        // Keep the cursor in the question field for the next question.
+        if (askInput.value) askInput.value.focus();
     }
 }
 
@@ -167,8 +170,8 @@ onMounted(() => {
                 <p v-if="errorText" class="asyntai-error">{{ errorText }}</p>
 
                 <form class="asyntai-form" @submit.prevent="ask">
-                    <input v-model="question" class="asyntai-input asyntai-ask" type="text"
-                        placeholder="Ask a question…" :disabled="busy" />
+                    <input ref="askInput" v-model="question" class="asyntai-input asyntai-ask" type="text"
+                        placeholder="Ask a question…" />
                     <v-button :disabled="busy || question.trim() === ''" @click="ask">Ask</v-button>
                 </form>
             </div>
@@ -178,7 +181,7 @@ onMounted(() => {
 
 <style scoped>
 .asyntai-page {
-    padding: 0 32px 32px;
+    padding: 20px 32px 32px;
     max-width: 900px;
 }
 

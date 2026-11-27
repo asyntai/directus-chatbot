@@ -84,7 +84,7 @@ export default (router) => {
                 headers: {
                     'Content-Type': 'application/json',
                     'Authorization': 'Bearer ' + apiKey,
-                    'User-Agent': 'Asyntai-Directus/1.0',
+                    'User-Agent': 'Asyntai-Directus/1.1',
                 },
                 body: payload,
             });

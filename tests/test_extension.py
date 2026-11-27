@@ -7,14 +7,16 @@ below come back through it.
 """
 
 import json
+import os
 import time
 import urllib.error
 import urllib.request
 
-DIRECTUS = "http://127.0.0.1:8077"
+DIRECTUS = os.environ.get("DIRECTUS_URL", "http://127.0.0.1:8077")
 STUB = "http://localhost:9000"
 ROUTE = "/directus-extension-asyntai-api/ask"
-STUB_URL = "http://host.docker.internal:9000"
+# The address Directus uses to reach the stub (Docker needs host.docker.internal).
+STUB_URL = os.environ.get("STUB_URL", "http://host.docker.internal:9000")
 
 EMAIL = "admin@example.com"
 PASSWORD = "LocalTest2026"
@@ -94,7 +96,7 @@ def main():
           all(c["auth"] == "Bearer test-key-12345" for c in calls),
           calls[0]["auth"])
     check("the extension identifies itself in the User-Agent",
-          all(c["agent"] == "Asyntai-Directus/1.0" for c in calls),
+          all(c["agent"] == "Asyntai-Directus/1.1" for c in calls),
           calls[0]["agent"])
     check("website_id is left out when it is not set",
           all("website_id" not in c["body"] for c in calls))

@@ -1,6 +1,6 @@
 {
     "name": "directus-extension-asyntai",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "description": "Ask your Asyntai AI assistant questions from inside Directus. Answers come from your own website, documents and help centre articles.",
     "keywords": [
         "directus",
@@ -13,6 +13,13 @@
         "support"
     ],
     "homepage": "https://asyntai.com",
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/asyntai/directus-chatbot.git"
+    },
+    "bugs": {
+        "url": "https://github.com/asyntai/directus-chatbot/issues"
+    },
     "license": "MIT",
     "author": "Asyntai",
     "type": "module",
@@ -20,7 +27,7 @@
         "type": "module",
         "path": "dist/index.js",
         "source": "src/module/index.js",
-        "host": "^10.10.0"
+        "host": "^10.10.0 || ^11.0.0 || ^12.0.0"
     },
     "devDependencies": {
         "@directus/extensions-sdk": "^11.0.0",
